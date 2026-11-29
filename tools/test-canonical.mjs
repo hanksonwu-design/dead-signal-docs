@@ -166,7 +166,8 @@ test('every static screenplay cue names its shot size without changing protected
   // Acts 6 and 7 add optional life traces: the U1 door frame, U2 clothespins, U2b recess tally (act 6), the U4 calendar and U4b lunch box (act 7).
   // A second pass adds the lost-property tray, stairwell notes and repair tags (act 6), the elevator scratches and inner pull ring (act 7), the water-level notebook and welded-door handprints (act 8).
   // A third pass gives act 8 the folding cot, chalk tally, slope cart, brake-lever glove, three stamps, tape drawer and door-hook raincoat.
-  const counts = [23, 63, 95, 102, 50, 35, 25, 31, 19, 21];
+  // Each lower act adds one optional life-trace echo still (U3, U5, R31).
+  const counts = [23, 63, 95, 102, 50, 35, 26, 32, 20, 21];
   for (const act of ACTS) {
     const story = master.documents.get(act.path);
     const cues = [...story.matchAll(/（靜態畫面[^）]*）/g)].map(m => m[0]);
@@ -242,10 +243,11 @@ test('operation, environment and system cues distinguish inputs, sources and aut
   // Act 8 adds the scraping under the U6b grating that follows the shaft telegraph.
   // Acts 6 and 7 add optional handling: lifting the U1 door plate, flicking the U2 clothespins, pushing the U4 mail slot, opening the U4b lunch box.
   // The finale lets the player point at the signature (R33-A), mark the verified devices (R33-C) and knock twice (R33-E).
+  // HP-07 adds the knocking behind the 46F sound-proof door and an optional knock back (act 6).
   // R31-03 adds the hand-pushed cold archive tray before the remount button (act 8).
   // The second life-trace pass adds four optional handling cues in act 6 and three each in acts 7 and 8.
   const counts = [[24, 25, 9], [79, 39, 20], [114, 49, 11], [151, 31, 9],
-    [63, 26, 12], [63, 15, 13], [41, 4, 2], [66, 10, 5], [44, 4, 4], [31, 13, 3]];
+    [63, 26, 12], [63, 15, 13], [42, 5, 2], [66, 10, 5], [44, 4, 4], [31, 13, 3]];
   for (const act of ACTS) {
     const story = master.documents.get(act.path);
     assert(!/〔(?:操作|環境|系統)〕/.test(story), act.name);
@@ -299,8 +301,10 @@ test('frozen history and H-08 remain still while present action and the unique t
     ['s-0907-14', '中景', '凝固構圖始終不動'], ['s-0908-45', '近景', 'C-07 有完整可辨的臉'],
     ['s-0908-25', '近景', '凝固或原快取靜格'], ['s-0909-20', '中景', '25–45 秒靜止回憶'],
   ]) {
-    assert(block(id).includes(`（靜態畫面／${size}）${text}`), id);
-    assert.doesNotMatch(block(id), /（動畫演出(?:／[^）]+)?）/, id);
+    // s-0909-20 also carries the U3→R28 service stair (HP-07); only the LM-03 memory before it stays still.
+    const still = block(id).split('<a id="transition-u3-r28-script"></a>')[0];
+    assert(still.includes(`（靜態畫面／${size}）${text}`), id);
+    assert.doesNotMatch(still, /（動畫演出(?:／[^）]+)?）/, id);
   }
   assert(block('s-0905-17').includes('（動畫演出／第一人稱互動）回到現時，老周的迴聲'));
   assert(block('s-0906-11').includes('（動畫演出／場景局部動畫）退出後，現時輪廓'));

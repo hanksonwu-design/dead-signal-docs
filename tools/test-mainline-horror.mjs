@@ -20,9 +20,10 @@ const cues=[
  ['HP-04',8,'s-0909-40','U6-V01','水紋'],
  ['HP-05',8,'s-0909-42','U6b-V01','廢管'],
  ['HP-06',6,'s-0909-16','U2-V01','濕布'],
+ ['HP-07',6,'s-0909-20','T-U3-R28-01','敲門'],
 ];
 
-test('six progress cues have inline screenplay images, production contracts and canonical asset layers',()=>{
+test('seven progress cues have inline screenplay images, production contracts and canonical asset layers',()=>{
  const flow=JSON.parse(read('scene-flow.json'));
  for(const [id,act,beat,image,word] of cues){
   has(block(story(act),beat),`[${image}]`,word);
@@ -37,12 +38,12 @@ test('six progress cues have inline screenplay images, production contracts and 
 
 test('HP presentation shares suppression, persistence and migration rules without adding progression gates',()=>{
  const common=block(appendix,'s-0304-8');
- has(common,'6 組 HP','presentation.hp06','HP 與 HA 共用冷卻','90 秒有效探索冷卻','unseen / playing / done / skipped',
+ has(common,'7 組 HP','presentation.hp07','HP 與 HA 共用冷卻','90 秒有效探索冷卻','unseen / playing / done / skipped',
   '中途存檔保存已到差分與播放位置','暫停／失焦凍結','開始前就被抑制記 skipped',
   '舊檔已越過觸發進程點則記 skipped','不改基底','永不出現在出口、解題、蒐集或結局前置',
   'HP-04 與 HP-05 不必同輪連播','文字修訂不等於已通過恐怖效果實測');
  const graph=JSON.parse(read('scene_graph.json'));
- for(const e of graph.edges)assert(!/presentation\.hp|HP-0[1-6]/.test(JSON.stringify(e)),e.id);
+ for(const e of graph.edges)assert(!/presentation\.hp|HP-0[1-7]/.test(JSON.stringify(e)),e.id);
  assert.equal(graph.nodes.length,48);assert.equal(graph.edges.length,56);
  for(const {name} of ACTS)has(common,`| ${name} |`);
 });
