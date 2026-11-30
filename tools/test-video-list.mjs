@@ -314,3 +314,22 @@ test('F0.5 flash apparitions register all eight wraith groups and bind to their 
     assert(segSection.includes(`【素材】人物｜${name}｜${segId}`), `${segId}: emits asset block for ${name}`);
   }
 });
+
+test('trauma-point perception bleeds keep manual puzzle gating while wiring 5 scenes and R13-00·1 linger', () => {
+  const appendix = docs('09_劇本/09-15_正式劇本_共用附錄.md');
+  assert(appendix.includes('##### 感知失控：自動滲漏與延遲退場（創傷節點限定）'));
+  assert(appendix.includes('R29 仍維持原契約不新建凝固層'));
+  const checks = [
+    ['09_劇本/09-05_正式劇本_第二幕.md', '（畫面特效）她沒有按下感知', '0.35 秒'],
+    ['09_劇本/09-06_正式劇本_第三幕.md', '（畫面特效）鬆手退出凝固切回實景時', '多黏了約 0.5 秒'],
+    ['09_劇本/09-07_正式劇本_第四幕.md', '（畫面特效）她還沒有按下感知', '多黏約 0.5 秒'],
+    ['09_劇本/09-07_正式劇本_第四幕.md', '（畫面特效）紙面剛攤平，她尚未按下感知', '0.35 秒冷青殘影'],
+    ['09_劇本/09-17_正式劇本_第八幕.md', '（畫面特效）她沒有按下感知，望向滿焊焊死的核心大門時', '0.4 秒'],
+  ];
+  for (const [rel, lead, phrase] of checks) {
+    const text = docs(rel);
+    assert(text.includes(lead) && text.includes(phrase), `${rel}: missing perception bleed ${phrase}`);
+  }
+  const r13 = segments.find(s => s.id === 'R13-00·1');
+  assert(r13 && r13.prompt.includes('多黏半拍'), 'R13-00·1 prompt keeps 0.5s linger exit');
+});
