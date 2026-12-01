@@ -16,7 +16,7 @@ export const ILLUSTRATION_DETAILS = {
   V02: { scenes: [], shared: true, purpose: '筆記本、來源分類與路徑介面', effect: '區分物證、聲證、影證、文證，保存已知來源與路線，不提供遠端播放或全知地圖。' },
   V03: { scenes: ['R5'], shared: true, purpose: '紙本推理與返回查證的介面示例', effect: '呈現來源、時序與手動關聯；必要集合依各房，不把資訊分組誤當四種碎片。' },
   V04: { scenes: ['R16', 'R17'], shared: true, purpose: '人物頁與特殊推理軌位', effect: '區分已知、未知及依進度追加的欄位，保留責任推理與身分揭露的時機。' },
-  V05: { scenes: ['R5'], shared: true, purpose: '穩定、恐慌與安定角落', effect: '對照資源狀態、已使用與零穩定保底；選用安定不變成離幕門檻。' },
+  V05: { scenes: ['R5'], shared: true, purpose: '體力、恐慌與安定角落', effect: '對照疲累表現、已使用安定點與恐慌；選用安定不變成離幕門檻。' },
   V06: { scenes: [], shared: true, purpose: '閱讀、存讀檔與可及性介面', effect: '保留來源可讀性、暫停與輔助設定，避免字幕遮擋線索或輔助代做操作。' },
   V07: { scenes: ['R18'], purpose: '第一人稱聽覺潛行畫面與精確對照', effect: '區分正常巡行、現場聽覺、補救退避與門前操作；N2 不作失敗復位點，抵達 N4 後仍手動開門。' },
   V08: { scenes: ['R12'], purpose: '本地訊號與未定收件人回應', effect: '由現場設備播放已取得來源，記錄反應而不補完未知身分或新增遠端施法。' },

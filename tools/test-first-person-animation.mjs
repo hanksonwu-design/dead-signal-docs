@@ -83,7 +83,7 @@ test('U4 return and R30 brake animations do not solve their mechanisms or repeat
   ordered(block('s-0909-35'), '先看兩個固定地標', '第一人稱互動', '視點停下', '出發前的觀察與眼前局部並排', '再親手確認');
   has(row(7, 'U4-V01'), '不自動配對地標或掀檢修蓋', '不重新穿門', '沒有新走廊節點');
   ordered(block('s-0909-48'), '第一人稱互動', '玩家親手拉制動桿', '第一人稱動作回饋', '後方階梯隨後沉降封閉');
-  has(row(8, 'R30-V03'), '原拉桿隨時可操作', '零穩定仍可制動', '失焦暫停');
+  has(row(8, 'R30-V03'), '原拉桿隨時可操作', '隨時可制動', '失焦暫停');
   has(row(8, 'R30-C02'), '未操作不自動固定');
 });
 
@@ -120,7 +120,7 @@ test('R5 and R7 local animation preserves readable evidence, frozen history and 
     '頸殼停在原輪廓', '最後一段播放結束後', '紙條停在桌上');
   has(block('s-0905-17'), '拖到結尾不算完成', '同樣收起頸殼細動', '紙條不移入玩家手中');
   has(row(2, 'R7-V01'), '播放來源時停新增動態與擬音', '安息後不重啟循環');
-  has(row(2, 'R7-C03'), '不代播完來源', '不重扣播放費', '不重演安息');
+  has(row(2, 'R7-C03'), '不代播完來源', '不重演安息');
 });
 
 test('R14 cocoon moves only in the present and cannot turn the freight shaft into a ride', () => {

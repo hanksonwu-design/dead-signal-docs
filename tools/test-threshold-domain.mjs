@@ -54,7 +54,7 @@ test('the reading order establishes landmarks before returning and a physical by
 test('the domain preserves safe comparison, the old save contract and accessible variants', () => {
   has(spec, '原子保存 loop_seen 與同一布標前的回返位置', '不重播或自動寫 return_verified',
     '不增加 domain_cleared、安息鍵或新存檔版本', '既有 service_latch_open 檔',
-    '零穩定度、零留光槽、靜音、低動態', '不增加隨機出口', '恐慌扣罰或波形追逐',
+    '零留光槽、靜音、低動態', '不增加隨機出口', '恐慌扣罰或波形追逐',
     '布標不是驅邪道具', 'service_latch_open 只開機械通路');
   has(u4, '沒有留光時，原本三個地標的比對照常完成');
   const route = block(appendix, 's-0814-2').split(/\r?\n/).find(row => row.startsWith('| 第七幕 U4'));

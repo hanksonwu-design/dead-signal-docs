@@ -982,12 +982,11 @@ test('R21 panic reset follows deduction and never shakes the interaction reticle
     assert(!master.text.includes(stale), stale);
 });
 
-test('insufficient positive stability keeps existing fallback paths usable', () => {
+test('stamina slows movement but never locks the mainline', () => {
   const rules = block('s-0404-8');
-  for (const phrase of ['大於 0 但不足原成本時也可完成', 'max(0, 原值 - 原成本)',
-    '不要求先耗到恰好 0', '未配置備援的非必要耗費操作', '不啟動、不扣費',
-    'R26 與 R31–R33 原停止消耗規則優先']) assert(rules.includes(phrase), phrase);
-  assert(rules.includes('來源、關聯、供電與權限仍須成立'));
+  for (const phrase of ['停下喘息約 2 秒', '體力不寫入存檔', '安定點立即回滿',
+    '體力凍結']) assert(rules.includes(phrase), phrase);
+  assert(!master.text.includes('凝神穩定度') || master.text.includes('本作不使用凝神穩定度'));
 });
 
 test('ending overview separates transaction commit, uncertain receipts and presentation result', () => {
@@ -1009,7 +1008,7 @@ test('two boss domains retain local geometry, original sources and no extra prog
     '或另一種可切換圖層', '不添加領域專屬鑰匙']) assert(domain.includes(phrase), phrase);
   assert(block('s-0606-7').includes('不新增異世界'));
   assert(domain.includes('門框、證物、設備及地標的實際位置不變'));
-  assert(domain.includes('R26／R32 必要查證與防禦維持零穩定度可完成'));
+  assert(domain.includes('R26／R32 必要查證與防禦沿用'));
   assert(block('s-0102-24').includes('不能製造小花式的門檻回返'));
   assert(block('s-0102-24').includes('R31 仍是唯一歷史解凍'));
   assert.equal(master.anchorFiles.get('boss-domains'), APPENDIX);
@@ -1169,9 +1168,9 @@ test('self-evidence panic fires once per placement, caps at stage 3 and never po
 
 test('R1 signal tests have local useful effects without completing or resetting the encounter', () => {
   const signal = block('s-0602-4').split('<a id="signal-tests"></a>')[1];
-  for (const phrase of ['非必要播放 5 點，少於 5 點停用', '不由播放代讀',
-    '已候坐時不重送、不扣款', '不清主線進度、不補穩定度',
-    '不需要先做 #1 或 #2', '批次中停用另外兩項', '不重付費、不重算三人',
+  for (const phrase of ['非必要播放不扣數值', '不由播放代讀',
+    '已候坐時不重送', '不清主線進度',
+    '不需要先做 #1 或 #2', '批次中停用另外兩項', '不重算三人',
     '測試效果不跨房持續', '必要叫號完成旗標不回退']) assert(signal.includes(phrase), phrase);
   assert(block('s-0904-6').includes('鈴聲只讓它們轉頭'));
   assert(block('s-0904-6').includes('叫號完成後，三張椅子保持空著'));
@@ -1257,7 +1256,7 @@ test('plain-language signal repair still requires the actual card and expanded r
   for (const text of ['比對兩版名單', 'v01', 'v02', '排除其他人', '標出實際改動',
     '查閱時攻擊、播放與提交都暫停', '主動選「恢復終端操作」', '完整三秒前兆', '小型速查頁不暫停危險']) assert(roster.includes(text), text);
   for (const text of ['實際讀卡', '已收 001–099／缺 100', '再從原件選取 6C2A',
-    '未查明他最後想送出哪些名字', '仍不能完成', '已保存可供外部讀取的副本', '0 穩定時仍可']) assert(repair.includes(text), text);
+    '未查明他最後想送出哪些名字', '仍不能完成', '已保存可供外部讀取的副本', '原供電終端隨時可完成必要校驗']) assert(repair.includes(text), text);
 });
 
 test('reading layers retain evidence distinctions without solving or revealing identity early', () => {

@@ -105,7 +105,7 @@ test('unlock, cancellation, open-door return, save migration and pre-brake lock 
   for (const phrase of ['才接受 U3 本地', '並將門推到原門擋後', '回復關閉態', '門扇保持敞開', '不自動走入',
     '不可逆提交一旦成立即停用', '已提交、尚在演出的窗口', '不新增第二套離幕旗標',
     '中斷未抵達者在出發端恢復', '舊檔缺 `return_latch_open` 視為 false',
-    '旗標 true 但缺前置', '零穩定度', '不讀 LM-03', '尚未完成引擎驗收']) assert(contract.includes(phrase), phrase);
+    '旗標 true 但缺前置', '不讀 LM-03', '尚未完成引擎驗收']) assert(contract.includes(phrase), phrase);
   assert(story.includes('從 U1 回來不必另找把手'));
   assert(master.blocks.get('s-0808-28').includes('首次仍須走 U1→U2→U2b→U3'));
 });

@@ -87,7 +87,7 @@ test('historical rescue remains unconfirmed while actual ending rescue is preser
 });
 
 test('R19 distinguishes declining before entry, pausing or saving, and completing before exploration', () => {
-  includes(block('s-0907-13'), ['「暫不查看」返回原調查，可直接走側門', '0 點有本地記憶錨點備援', '續接不重扣']);
+  includes(block('s-0907-13'), ['「暫不查看」返回原調查，可直接走側門', '首次完成時消耗少量體力', '續接不重扣']);
   includes(block('s-0907-14'), ['切換文字摘要或存檔離開遊戲', '完成演出或等效摘要後返回探索']);
   assert(!story(4).includes('放大或退出'));
   includes(spec(4), ['進入後不可直接返回探索', 'Esc 暫停、存檔離開與摘要切換仍可用', '演出或等效摘要完成後提交']);

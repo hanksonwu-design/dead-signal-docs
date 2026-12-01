@@ -46,7 +46,7 @@ test('three callers progress from silencing to a forced smile and resistance in 
     '笑容已固定在臉上', '第三個號響起時', '扣住椅緣的手沒有鬆開',
     '膝蓋卻先朝內門轉去', '手指逐節滑脫', '三人沿原路', '最後消失的是第三人扣過椅緣的手', '等待循環已結束。');
   has(scene, '他們去了哪裡，筆記上沒有寫', '看著出口，手抓住椅緣，最後仍往內門走。');
-  has(spec(1), '原一次批次、三按鍵、成本、零穩定備援與入口安全位不變',
+  has(spec(1), '原一次批次、三按鍵與入口安全位不變',
     '沒有額外 QTE、傷害或救人選項', '抓握／膝轉／鬆手三態', '消散', '3 秒靜默');
   assert(!scene.includes('主角（OS）'));
   assert.equal([...scene.matchAll(/啟動本機保存的三人待叫序列/g)].length, 1);
@@ -68,7 +68,7 @@ test('three callers, chairs and roster rows agree without reducing the five inve
   has(block('s-0904-5'), '同批三個待叫編號', '三個端坐的局部殘留', '殘留訊號 ×3');
   has(block('s-0904-6'), '既存的三人待叫序列', '三張椅子保持空著');
   has(block('s-0905-12'), '三個接收編號', '三個工位', '第三個待叫編號那一列');
-  has(spec(1), '三人不是第一幕五個人物碎片的化身', '原必要播放 5 點及不足額備援');
+  has(spec(1), '三人不是第一幕五個人物碎片的化身', '必要播放不扣數值');
   has(block('s-0904-42'), '五個人物碎片已親查取得');
   has(spec(2), '沿用原前三個來源值', '不補三人的姓名、死因或主角身分');
   const obsolete = /五人|五個輪廓|五個端坐|五個待叫|五個接收|五個等號者|五張椅子|殘留訊號 ×5|其餘四人/;

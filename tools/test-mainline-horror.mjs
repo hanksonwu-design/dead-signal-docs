@@ -88,7 +88,7 @@ test('U2 entry atmosphere preserves honest mechanics, safe reading and the later
  has(production,'主線氣氛 HP-06','presentation.hp06','90 秒有效探索冷卻',
   '緩衝中開近看、開始操作或離鏡即記 skipped','到點受保護或冷卻未到亦略過',
   '不在關閉介面、回訪或前往 U2b 後補播','布料回到普通垂落',
-  '該旗標不寫入 `lower.u2.setup_ready`','不扣穩定或增加恐慌',
+  '該旗標不寫入 `lower.u2.setup_ready`','不扣體力或增加恐慌',
   '正式 UD-01 仍僅在 U2b 主動轉輪後開始','U3 修理與回憶段保留原安靜');
  has(block(story(6),'s-0909-17'),'未主動轉輪不啟動襲擊');
  has(block(story(6),'s-0909-18'),'3.5 秒完整前兆','1.5 秒','已完成段保留');
