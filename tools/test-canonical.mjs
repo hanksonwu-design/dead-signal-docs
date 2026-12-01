@@ -248,8 +248,9 @@ test('operation, environment and system cues distinguish inputs, sources and aut
   // R31-03 adds the hand-pushed cold archive tray before the remount button (act 8).
   // The second life-trace pass adds four optional handling cues in act 6 and three each in acts 7 and 8.
   // Input tutorials add on-screen prompts: P1-02 Q sense and P2 hold-to-focus (prologue), R19-00 breath hold (act 4).
+  // The part-one ending adds a skippable staff-credits roll between the title card and the archive-wing stinger (act 4).
   const counts = [[24, 25, 11], [79, 39, 20], [114, 49, 11], [151, 31, 9],
-    [63, 26, 13], [63, 15, 13], [42, 5, 2], [66, 10, 5], [43, 4, 4], [31, 13, 3]];
+    [63, 27, 13], [63, 15, 13], [42, 5, 2], [66, 10, 5], [43, 4, 4], [31, 13, 3]];
   for (const act of ACTS) {
     const story = master.documents.get(act.path);
     assert(!/〔(?:操作|環境|系統)〕/.test(story), act.name);
