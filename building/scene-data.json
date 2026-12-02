@@ -598,7 +598,7 @@
       "id": "R11-R12-16",
       "fromId": "R11",
       "toId": "R12",
-      "gate": "阿尋必要校驗、arc.ahsun.scope_confirmed 與幕尾 K1-01 成立，再完成現場第一鑰匙門端驗證；SQ-C1／SQ-S 不擋主線",
+      "gate": "阿尋必要校驗、arc.ahsun.scope_confirmed 與幕尾 K1-01 成立，再完成現場第一鑰匙門端驗證與抽查監控在席確認（r11.cctv_stale_cleared）；SQ-C1／SQ-S 不擋主線",
       "motion": "T-R11-R12：從 B 棟 15F 上半層逐層經 16F、17F、18F、19F、20F、21F，在 22F 停妥打包機後跨回 A 棟 22F，再上 A 棟 23F R12；原逐層操作與單向幕界保留。",
       "kind": "跨幕",
       "back": false,

@@ -168,7 +168,8 @@ test('every static screenplay cue names its shot size without changing protected
   // A third pass gives act 8 the folding cot, chalk tally, slope cart, brake-lever glove, three stamps, tape drawer and door-hook raincoat.
   // Each lower act adds one optional life-trace echo still (U3, U5, R31).
   // The upward cloth strips add a still at the M1 gate (act 6) and the 47F lift gate (act 7); act 8 drops the brake-lever glove.
-  const counts = [23, 63, 95, 102, 50, 35, 27, 33, 19, 21];
+  // Act 2 ACT2-02 adds the mid-shot of the seat-facing camera and the wide comparison shot for the R11 presence check.
+  const counts = [23, 63, 97, 102, 50, 35, 27, 33, 19, 21];
   for (const act of ACTS) {
     const story = master.documents.get(act.path);
     const cues = [...story.matchAll(/（靜態畫面[^）]*）/g)].map(m => m[0]);
@@ -250,7 +251,7 @@ test('operation, environment and system cues distinguish inputs, sources and aut
   // Input tutorials add on-screen prompts: P1-02 Q sense and P2 hold-to-focus (prologue), R19-00 breath hold (act 4).
   // The part-one ending adds a skippable staff-credits roll between the title card and the archive-wing stinger (act 4).
   // The finale credits close the same case file as a skippable report (finale).
-  const counts = [[24, 25, 11], [79, 39, 20], [114, 49, 11], [151, 31, 9],
+  const counts = [[24, 25, 11], [79, 39, 20], [115, 49, 14], [151, 31, 9],
     [63, 27, 13], [63, 15, 13], [42, 5, 2], [66, 10, 5], [43, 4, 4], [31, 14, 3]];
   for (const act of ACTS) {
     const story = master.documents.get(act.path);
@@ -453,7 +454,7 @@ test('ten expanded routes preserve original departure gates and ordered scene co
     ['R7', 'R8', 2, 's-0905-22', 's-0603-35', 2,
       '可沿窄橋自由前往；教戰手冊與留存排行榜在 R11 離幕前核對，老周安息及配給支線不擋通行'],
     ['R11', 'R12', 2, 's-0905-55', 's-0603-36', 7,
-      '阿尋必要校驗、arc.ahsun.scope_confirmed 與幕尾 K1-01 成立，再完成現場第一鑰匙門端驗證；SQ-C1／SQ-S 不擋主線'],
+      '阿尋必要校驗、arc.ahsun.scope_confirmed 與幕尾 K1-01 成立，再完成現場第一鑰匙門端驗證與抽查監控在席確認（r11.cctv_stale_cleared）；SQ-C1／SQ-S 不擋主線'],
     ['R13', 'R14', 3, 's-0906-16', 's-0604-28', 3,
       'E-07 已依本房叫號序列與照護註記安息，診所後門開啟；可退回 R12 不受本條阻擋'],
     ['R17', 'R18', 3, 's-0906-62', 's-0604-29', 4,
@@ -755,7 +756,7 @@ test('all Markdown document and image links resolve; master anchors are unique',
   const diagrams = imageRefs.filter(m => path.posix.basename(m[1]).startsWith('示意圖_'));
   const wireframes = imageRefs.filter(m => path.posix.basename(m[1]).startsWith('線框_'));
   assert.equal(imageRefs.length - boards.length - diagrams.length - wireframes.length, 110);
-  assert.equal(wireframes.length, 82, 'each UI wireframe appears once in the section that defines it');
+  assert.equal(wireframes.length, 83, 'each UI wireframe appears once in the section that defines it');
   assert.equal(new Set(wireframes.map(m => m[1])).size, wireframes.length);
   assert.equal(diagrams.length, OPERATION_DIAGRAMS.length, 'each operation diagram appears once in the scripts');
   assert.equal(boards.length, 163, 'one storyboard sheet after each upper-part animation paragraph');
