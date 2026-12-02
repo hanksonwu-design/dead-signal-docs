@@ -753,7 +753,10 @@ test('all Markdown document and image links resolve; master anchors are unique',
   const imageRefs = [...master.text.matchAll(/!\[[^\]]*\]\(([^)]+)\)/g)];
   const boards = imageRefs.filter(m => path.posix.basename(m[1]).startsWith('分鏡_'));
   const diagrams = imageRefs.filter(m => path.posix.basename(m[1]).startsWith('示意圖_'));
-  assert.equal(imageRefs.length - boards.length - diagrams.length, 110);
+  const wireframes = imageRefs.filter(m => path.posix.basename(m[1]).startsWith('線框_'));
+  assert.equal(imageRefs.length - boards.length - diagrams.length - wireframes.length, 110);
+  assert.equal(wireframes.length, 82, 'each UI wireframe appears once in the section that defines it');
+  assert.equal(new Set(wireframes.map(m => m[1])).size, wireframes.length);
   assert.equal(diagrams.length, OPERATION_DIAGRAMS.length, 'each operation diagram appears once in the scripts');
   assert.equal(boards.length, 163, 'one storyboard sheet after each upper-part animation paragraph');
   const files = readdirSync(path.join(ROOT, 'docs'), {recursive:true}).filter(f => f.endsWith('.md'));

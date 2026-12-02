@@ -28,8 +28,8 @@ export function collectIllustrations(documents, graph, flow, manifest) {
   for (const [source, content] of documents) {
     const text = stripIllustrationNotes(content);
     for (const m of text.matchAll(/!\[([^\]]*)\]\(([^)]+)\)/g)) {
-      // Storyboard sheets and operation diagrams in the scripts are listed elsewhere, not in the illustration catalog.
-      if (/^(?:分鏡|示意圖)_/.test(path.posix.basename(m[2]))) continue;
+      // Storyboard sheets, operation diagrams and UI wireframes are listed elsewhere, not in the illustration catalog.
+      if (/^(?:分鏡|示意圖|線框)_/.test(path.posix.basename(m[2]))) continue;
       const asset = path.posix.normalize(path.posix.join('docs', path.posix.dirname(source), m[2]));
       const heading = [...text.slice(0, m.index).matchAll(/<a id="([^"]+)"><\/a>/g)].at(-1)?.[1];
       assert(heading, `Missing figure anchor: ${asset}`);
